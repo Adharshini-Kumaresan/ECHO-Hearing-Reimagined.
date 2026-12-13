@@ -33,8 +33,11 @@ export class RoomMonitor {
   }
 
   stop() {
-    this.source.disconnect();
-    this.stream.getTracks().forEach(track => track.stop());
+    try {
+      this.source.disconnect();
+    } finally {
+      this.stream.getTracks().forEach(track => track.stop());
+    }
   }
 }
 
